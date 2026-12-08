@@ -67,3 +67,19 @@ sequenceDiagram
     deactivate server
  Note right of browser: The server executes the callback function, rendering the notes
 ```
+
+## 0.6: New note in Single page app diagram
+
+```mermaid
+sequenceDiagram
+    participant browser
+    participant server
+
+    Note right of browser: The browser executes the event handler, adds the note to the list and redraws the notes on the screen
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    activate server
+    Note right of server: The server saves the new note
+    server-->>browser: HTTP 201: Created
+    deactivate server
+```
