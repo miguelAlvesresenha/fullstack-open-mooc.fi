@@ -36,3 +36,34 @@ sequenceDiagram
 
     Note right of browser: The browser executes the callback function, rendering the notes
 ```
+
+## 0.5: Single Page diagram
+
+```mermaid
+sequenceDiagram
+    participant server
+    participant browser
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa
+    activate server	
+    server-->>browser:HTTP 200 loads HTML
+     deactivate server
+
+    browser->>server:GET https://studies.cs.helsinki.fi/exampleapp/main.css
+    activate server
+    server-->>browser: HTTP 200 loads CSS
+    deactivate server
+
+    browser->>server:GET https://studies.cs.helsinki.fi/exampleapp/spa.js
+    activate server
+    server-->>browser: HTTP 200  JavaScript file
+    deactivate server
+
+ Note right of browser: The browser executes the JavaScript, fetching the JSON
+
+    browser->>server:GET https://studies.cs.helsinki.fi/exampleapp/data.json
+    activate server
+    server-->>browser: HTTP 200 JSON
+    deactivate server
+ Note right of browser: The server executes the callback function, rendering the notes
+```
